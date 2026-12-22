@@ -155,12 +155,32 @@ three server targets on one machine (i7-14700KF, Windows 11):
 - **It is not an implementation of the Jakarta EE specifications.** The concepts and names are the same, the types are
   Scala's: `Option`, `Future`, Scala annotations. `jakarta.*` annotations are ignored. The project is not connected with
   the Eclipse Foundation.
-- **Some things are missing.** There is no HTTP/2 and there are no server-sent events. The ORM supports PostgreSQL and
-  SQLite only. Security has no ready-made Basic, form or OIDC login, and Mail sends but does not receive.
+- **Some things are missing.** There is no HTTP/2, and server-sent events come with [1.2](#what-comes-next). The ORM
+  supports PostgreSQL and SQLite only. Security has no ready-made Basic, form or OIDC login, and Mail sends but does not
+  receive.
   [Scala EE beside Jakarta EE](https://docs.anjunar.com/en/background/jakarta-ee) has the full list.
 - **It needs** JDK 25, sbt 2.1 and Scala 3.9 or later.
 
 The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each.
+
+## What comes next
+
+1.2 is written and not released yet; it is on the `master` branch of each library. It brings, among other things:
+
+- **`sbt dev`**: one command that builds the application, starts its server, and reloads the page after a change. A second
+  one, `bundle`, makes the browser's program small for production. The plug-in has a repository of its own, which is not
+  public yet.
+- **Pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
+  not compile.
+- **Pages rendered on the JVM** and in its native image, without Node.js.
+- **Live data.** A query that runs again when a commit changed what it read, a model on the server that the one in the
+  browser follows, and streams of events in a REST contract.
+- **UI Remote.** Pages that live on the server and are only shown by the browser: one project, no Scala.js, no REST
+  interface of its own.
+- **PostgreSQL 15 to 19**, where 1.1 needs 19.
+
+[What 1.2 brings](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/start/next.md) has the list, with a page for each, what to look at before a move,
+and how to try it now.
 
 ## Built with it
 
