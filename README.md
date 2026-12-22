@@ -138,8 +138,16 @@ compiler writes and generates ordinary Scala code that describes the classes. Th
   ```
 
 [The decisions](https://docs.anjunar.com/en/background/decisions) explains the design, and
-[The platforms](https://docs.anjunar.com/en/background/platforms) has measurements of one application on the JVM, as a
-native image and on Node.js.
+[The platforms](https://docs.anjunar.com/en/background/platforms) has the full measurements and caveats of one
+PostgreSQL-backed application ([the tutorial blog](https://github.com/anjunar/scala-ee-blog-projekt)) compiled to all
+three server targets on one machine (i7-14700KF, Windows 11):
+
+| Metric | GraalVM Native Image | JVM (JDK 25 / Graal JIT) | Node.js (Wasm + JSPI) |
+|---|---:|---:|---:|
+| Ready after process start (DB schema verified) | **93 ms** | 911 ms | 453 ms |
+| Resident memory after start | **35 MB** | 262 MB | 121 MB |
+| Post list, 1 connection (median) | 0.54 ms | **0.45 ms** | 0.66 ms |
+| Post list, 32 connections (req/s) | 12,929 | **36,618** | 2,214 |
 
 ## Before you choose it
 
