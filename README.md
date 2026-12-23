@@ -8,11 +8,46 @@ Each library works on its own. Used together, they share one model: the class th
 the class the form in the browser is bound to.
 
 **[Quickstart](https://docs.anjunar.com/en/start/quickstart)** ·
+**[New: Scala EE Remote](#new-scala-ee-remote-pages-that-live-on-the-server)** ·
 **[Documentation](https://docs.anjunar.com/en)** ·
 **[Tutorial](https://docs.anjunar.com/en/tutorial)** ·
 **[Questions](https://github.com/anjunar/scala-ee/discussions)**
 
 This repository is the way in. The code is in one repository per library, [listed below](#the-libraries).
+
+## New: Scala EE Remote, pages that live on the server
+
+[![Two browsers show the same list of tasks. Ada added one: a handler on the server saved it, and both browsers show it.](docs/scala-ee-remote.png)](https://github.com/anjunar/scala-ee-remote)
+
+With [Scala EE Remote](https://github.com/anjunar/scala-ee-remote) a page's components, its handlers and its data stay
+on the server, next to the database, and the browser only shows the page. The application is one project for the JVM: no
+Scala.js, no REST interface for its own pages, no JSON. This is a whole page, and `count` never leaves the server:
+
+```scala
+final class Counter extends ElementComponent:
+  val tagName = "main"
+
+  private val count = Property(0)
+
+  override def compose(): Unit =
+    render(this) {
+      paragraph { text(count.map(_.toString)) {} }
+      button("One more") {
+        on("click") { _ => count.set(count.get + 1) }
+      }
+    }
+```
+
+The browser loads one ready-made program of 33 KB. An open page takes 156 KB of the server's memory, and an interrupted
+connection loses nothing. It is a preview, on Maven Central:
+
+```scala
+libraryDependencies += "com.anjunar" %% "scala-ee-remote" % "0.9.0"
+```
+
+**[Read the guide](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/guides/ui/remote.md)** ·
+**[Start from the template](https://github.com/anjunar/scala-ee-remote/tree/master/template)** ·
+**[scala-ee-remote](https://github.com/anjunar/scala-ee-remote)**
 
 ## What it looks like
 
@@ -172,8 +207,8 @@ The libraries are on Maven Central under `com.anjunar`. Their minor versions bel
 - **UI 1.2.0: pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
   not compile.
 - **UI 1.2.0: pages rendered on the JVM** and in its native image, without Node.js.
-- **[Scala EE Remote](https://github.com/anjunar/scala-ee-remote) 0.9.0**, a preview: pages that live on the server and are only shown by the browser. One
-  project, no Scala.js, no REST interface of its own.
+- **[Scala EE Remote](#new-scala-ee-remote-pages-that-live-on-the-server) 0.9.0**, a preview: pages that live on the server and
+  are only shown by the browser.
 
 Written, on the `master` branch of its library and not released yet:
 
