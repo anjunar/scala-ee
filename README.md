@@ -161,26 +161,28 @@ three server targets on one machine (i7-14700KF, Windows 11):
   [Scala EE beside Jakarta EE](https://docs.anjunar.com/en/background/jakarta-ee) has the full list.
 - **It needs** JDK 25, sbt 2.1 and Scala 3.9 or later.
 
-The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each.
+The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each. UI 1.2 works with them too.
 
 ## What comes next
 
-1.2 is written and not released yet; it is on the `master` branch of each library. It brings, among other things:
+1.2 arrives library by library. On Maven Central are:
 
-- **`sbt dev`**: one command that builds the application, starts its server, and reloads the page after a change. A second
-  one, `bundle`, makes the browser's program small for production. The plug-in has a repository of its own, which is not
-  public yet.
-- **Pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
+- **`sbt dev`** ([scala-ee-dev](https://github.com/anjunar/scala-ee-dev) 1.2.0): one command that builds the application, starts its server, and
+  reloads the page after a change. A second one, `bundle`, makes the browser's program small for production.
+- **UI 1.2.0: pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
   not compile.
-- **Pages rendered on the JVM** and in its native image, without Node.js.
+- **UI 1.2.0: pages rendered on the JVM** and in its native image, without Node.js.
+- **[Scala EE Remote](https://github.com/anjunar/scala-ee-remote) 0.9.0**, a preview: pages that live on the server and are only shown by the browser. One
+  project, no Scala.js, no REST interface of its own.
+
+Written, on the `master` branch of its library and not released yet:
+
 - **Live data.** A query that runs again when a commit changed what it read, a model on the server that the one in the
   browser follows, and streams of events in a REST contract.
-- **UI Remote.** Pages that live on the server and are only shown by the browser: one project, no Scala.js, no REST
-  interface of its own.
 - **PostgreSQL 15 to 19**, where 1.1 needs 19.
 
 [What 1.2 brings](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/start/next.md) has the list, with a page for each, what to look at before a move,
-and how to try it now.
+and how to try what is not released.
 
 ## Built with it
 
