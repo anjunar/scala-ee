@@ -1,8 +1,8 @@
 # Scala EE
 
-Twelve libraries that bring the concepts of Jakarta EE to Scala 3: dependency injection, validation, JSON, REST, an
-HTTP server, persistence, security, mail, WebSocket and a user interface. They run on the JVM, in GraalVM native images
-and on Node.js, and most of them in the browser too.
+Thirteen libraries that bring the concepts of Jakarta EE to Scala 3: dependency injection, validation, JSON, REST, an
+HTTP server, persistence, transactions, security, mail, WebSocket and a user interface. They run on the JVM, in
+GraalVM native images and on Node.js, and most of them in the browser too.
 
 Each library works on its own. Used together, they share one model: the class the server validates and sends as JSON is
 the class the form in the browser is bound to.
@@ -141,6 +141,7 @@ contract, without starting a server. The build prints a warning `C301` about `@P
 | [ORM](https://github.com/anjunar/scala-ee-orm) | Aggregates in PostgreSQL and SQLite, queries in Scala, migrations | Persistence |
 | [Security](https://github.com/anjunar/scala-ee-security) | HTTP authentication mechanisms and identity stores | Security |
 | [Mail](https://github.com/anjunar/scala-ee-mail) | Builds messages and sends them over SMTP | Mail |
+| [Transaction](https://github.com/anjunar/scala-ee-transaction) | One transaction over a database, mail and a second database, finished after a crash | Transactions |
 | [WebSocket](https://github.com/anjunar/scala-ee-websocket) | Server endpoints as annotated classes | WebSocket |
 | [UI](https://github.com/anjunar/scala-ee-ui) | Components for web pages, rendered on the server and in the browser, and for JavaFX desktop applications | Faces |
 
@@ -152,7 +153,7 @@ Where each one runs:
 | JAX-RS | yes | yes | yes | client |
 | ORM | yes | yes | yes | with SQLite |
 | Servlet, Security, WebSocket | yes | yes | yes | – |
-| Mail | yes | not verified | yes | – |
+| Mail, Transaction | yes | not verified | yes | – |
 | UI | JavaFX | JavaFX | server-side rendering | yes |
 
 Reflection and CDI are also published for Scala Native.
@@ -196,7 +197,8 @@ three server targets on one machine (i7-14700KF, Windows 11):
   [Scala EE beside Jakarta EE](https://docs.anjunar.com/en/background/jakarta-ee) has the full list.
 - **It needs** JDK 25, sbt 2.1 and Scala 3.9 or later.
 
-The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each. UI 1.2 works with them too.
+The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each. UI 1.2
+and Transaction 1.2, its first release, work with them too.
 
 ## What comes next
 
@@ -207,6 +209,10 @@ The libraries are on Maven Central under `com.anjunar`. Their minor versions bel
 - **UI 1.2.0: pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
   not compile.
 - **UI 1.2.0: pages rendered on the JVM** and in its native image, without Node.js.
+- **[Transaction](https://github.com/anjunar/scala-ee-transaction) 1.2.0**, a new library: an order is saved
+  and its mail goes out, or neither. The same holds for a second PostgreSQL database, and what a crash leaves half done
+  is finished after the restart. [The guide](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/guides/transaction/index.md)
+  has the details.
 - **[Scala EE Remote](#new-scala-ee-remote-pages-that-live-on-the-server) 0.9.0**, a preview: pages that live on the server and
   are only shown by the browser.
 
