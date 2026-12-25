@@ -21,7 +21,7 @@ This repository is the way in. The code is in one repository per library, [liste
 
 With [Scala EE Remote](https://github.com/anjunar/scala-ee-remote) a page's components, its handlers and its data stay
 on the server, next to the database, and the browser only shows the page. The application is one project for the JVM: no
-Scala.js, no REST interface for its own pages, no JSON. This is a whole page, and `count` never leaves the server:
+Scala.js, no REST interface for its own pages, no JSON. This is what such a page shows, and `count` never leaves the server:
 
 ```scala
 final class Counter extends ElementComponent:
@@ -38,15 +38,16 @@ final class Counter extends ElementComponent:
     }
 ```
 
-The browser loads one ready-made program of 33 KB. An open page takes 156 KB of the server's memory, and an interrupted
-connection loses nothing. It is a preview, on Maven Central:
+The first answer is ordinary HTML. The browser loads one ready-made program of 15 KB, an open page with a list takes 100 KiB of
+the server's memory, one that nobody uses takes none, and an interrupted connection loses nothing. It is a preview, on Maven
+Central:
 
 ```scala
-libraryDependencies += "com.anjunar" %% "scala-ee-remote" % "0.9.0"
+libraryDependencies += "com.anjunar" %% "scala-ee-remote" % "0.10.1"
 ```
 
 **[Read the guide](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/guides/ui/remote.md)** ·
-**[Start from the template](https://github.com/anjunar/scala-ee-remote/tree/master/template)** ·
+**[A whole application](https://github.com/anjunar/scala-ee-docs/tree/master/examples/ui-remote)** ·
 **[scala-ee-remote](https://github.com/anjunar/scala-ee-remote)**
 
 ## What it looks like
@@ -197,7 +198,7 @@ three server targets on one machine (i7-14700KF, Windows 11):
   [Scala EE beside Jakarta EE](https://docs.anjunar.com/en/background/jakarta-ee) has the full list.
 - **It needs** JDK 25, sbt 2.1 and Scala 3.9 or later.
 
-The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each. UI 1.2
+The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each. UI 1.4
 and Transaction 1.2, its first release, work with them too.
 
 ## What comes next
@@ -206,14 +207,14 @@ and Transaction 1.2, its first release, work with them too.
 
 - **`sbt dev`** ([scala-ee-dev](https://github.com/anjunar/scala-ee-dev) 1.2.0): one command that builds the application, starts its server, and
   reloads the page after a change. A second one, `bundle`, makes the browser's program small for production.
-- **UI 1.2.0: pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
+- **UI, by now at 1.4.0: pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
   not compile.
-- **UI 1.2.0: pages rendered on the JVM** and in its native image, without Node.js.
+- **UI: pages rendered on the JVM** and in its native image, without Node.js.
 - **[Transaction](https://github.com/anjunar/scala-ee-transaction) 1.2.0**, a new library: an order is saved
   and its mail goes out, or neither. The same holds for a second PostgreSQL database, and what a crash leaves half done
   is finished after the restart. [The guide](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/guides/transaction/index.md)
   has the details.
-- **[Scala EE Remote](#new-scala-ee-remote-pages-that-live-on-the-server) 0.9.0**, a preview: pages that live on the server and
+- **[Scala EE Remote](#new-scala-ee-remote-pages-that-live-on-the-server) 0.10.1**, a preview: pages that live on the server and
   are only shown by the browser.
 
 Written, on the `master` branch of its library and not released yet:
