@@ -1,6 +1,6 @@
 # Scala EE
 
-Thirteen libraries that bring the concepts of Jakarta EE to Scala 3: dependency injection, validation, JSON, REST, an
+A family of libraries that bring the concepts of Jakarta EE to Scala 3: dependency injection, validation, JSON, REST, an
 HTTP server, persistence, transactions, security, mail, WebSocket and a user interface. They run on the JVM, in
 GraalVM native images and on Node.js, and most of them in the browser too.
 
@@ -14,6 +14,16 @@ the class the form in the browser is bound to.
 **[Questions](https://github.com/anjunar/scala-ee/discussions)**
 
 This repository is the way in. The code is in one repository per library, [listed below](#the-libraries).
+
+## Scala EE 2.0
+
+Scala EE 2.0 adds [Scala EE Idiomatic](https://github.com/anjunar/scala-ee-idiomatic), with annotation-free case-class models, typed ORM queries,
+validation rules, CDI modules, JSON definitions, REST contracts and WebSocket routes. The existing Scala EE engines
+serve both frontends. Browser forms can also edit case-class values through their generated immutable updates.
+
+The coordinated family release uses version `2.0.0`, including Remote and the Dev plug-in. Ember 4.0.0 uses
+Scala EE 2.0.0. The Idiomatic project contains the frontend libraries, an integration guide and JVM, Scala.js,
+browser and Native Image pilots.
 
 ## New: Scala EE Remote, pages that live on the server
 
@@ -192,40 +202,26 @@ three server targets on one machine (i7-14700KF, Windows 11):
 - **It is not an implementation of the Jakarta EE specifications.** The concepts and names are the same, the types are
   Scala's: `Option`, `Future`, Scala annotations. `jakarta.*` annotations are ignored. The project is not connected with
   the Eclipse Foundation.
-- **Some things are missing.** There is no HTTP/2, and server-sent events come with [1.2](#what-comes-next). The ORM
+- **Some things are missing.** There is no HTTP/2, and server-sent events are available in [2.0](#what-comes-next). The ORM
   supports PostgreSQL and SQLite only. Security has no ready-made Basic, form or OIDC login, and Mail sends but does not
   receive.
   [Scala EE beside Jakarta EE](https://docs.anjunar.com/en/background/jakarta-ee) has the full list.
 - **It needs** JDK 25, sbt 2.1 and Scala 3.9 or later.
 
-The libraries are on Maven Central under `com.anjunar`. Their minor versions belong together: use 1.1.x of each. UI 1.4
-and Transaction 1.2, its first release, work with them too.
+The libraries are published under `com.anjunar`. Use the coordinated Scala EE 2.0.0 versions of the libraries and sbt plug-ins, with Ember 4.0.0 for the editor.
 
 ## What comes next
 
-1.2 arrives library by library. On Maven Central are:
+Scala EE 2.0 includes the additions since 1.1:
 
-- **`sbt dev`** ([scala-ee-dev](https://github.com/anjunar/scala-ee-dev) 1.2.0): one command that builds the application, starts its server, and
-  reloads the page after a change. A second one, `bundle`, makes the browser's program small for production.
-- **UI, by now at 1.4.0: pages as a contract.** The pages are a trait, a link is a call of its page, and a link to a page that is not there does
-  not compile.
-- **UI: pages rendered on the JVM** and in its native image, without Node.js.
-- **[Transaction](https://github.com/anjunar/scala-ee-transaction) 1.2.0**, a new library: an order is saved
-  and its mail goes out, or neither. The same holds for a second PostgreSQL database, and what a crash leaves half done
-  is finished after the restart. [The guide](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/guides/transaction/index.md)
-  has the details.
-- **[Scala EE Remote](#new-scala-ee-remote-pages-that-live-on-the-server) 0.10.1**, a preview: pages that live on the server and
-  are only shown by the browser.
+- **`sbt dev`** ([scala-ee-dev](https://github.com/anjunar/scala-ee-dev)): build, start, watch and reload the page; `bundle` produces the browser's program for production.
+- **UI:** typed page contracts, server rendering on the JVM and native image, and immutable forms.
+- **[Transaction](https://github.com/anjunar/scala-ee-transaction):** coordinated PostgreSQL transactions and mail with crash recovery.
+- **[Scala EE Remote](#new-scala-ee-remote-pages-that-live-on-the-server):** pages that live on the server and are shown by the browser.
+- **Live data:** ORM live queries, WebSocket live models and REST server-sent events.
+- **PostgreSQL 15 to 19.**
 
-Written, on the `master` branch of its library and not released yet:
-
-- **Live data.** A query that runs again when a commit changed what it read, a model on the server that the one in the
-  browser follows, and streams of events in a REST contract.
-- **PostgreSQL 15 to 19**, where 1.1 needs 19.
-
-[What 1.2 brings](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/start/next.md) has the list, with a page for each, what to look at before a move,
-and how to try what is not released.
-
+[What 2.0 brings](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/start/next.md) has the details and upgrade notes.
 ## Built with it
 
 - [The tutorial's blog](https://github.com/anjunar/scala-ee-blog-projekt): PostgreSQL, sign-in, a Markdown editor and
