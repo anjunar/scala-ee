@@ -53,7 +53,7 @@ the server's memory, one that nobody uses takes none, and an interrupted connect
 Central:
 
 ```scala
-libraryDependencies += "com.anjunar" %% "scala-ee-remote" % "0.10.1"
+libraryDependencies += "com.anjunar" %% "scala-ee-remote" % "2.0.1"
 ```
 
 **[Read the guide](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/guides/ui/remote.md)** ·
@@ -208,7 +208,7 @@ three server targets on one machine (i7-14700KF, Windows 11):
   [Scala EE beside Jakarta EE](https://docs.anjunar.com/en/background/jakarta-ee) has the full list.
 - **It needs** JDK 25, sbt 2.1 and Scala 3.9 or later.
 
-The libraries are published under `com.anjunar`. Use the coordinated Scala EE 2.0.0 versions of the libraries and sbt plug-ins, with Ember 4.0.0 for the editor.
+The libraries are published under `com.anjunar`. Use Scala EE 2.0.0 for the core libraries and sbt plug-ins, UI and Remote 2.0.1, and Ember 4.0.0 for the editor.
 
 ## What comes next
 
