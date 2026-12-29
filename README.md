@@ -21,7 +21,7 @@ Scala EE 2.0 adds [Scala EE Idiomatic](https://github.com/anjunar/scala-ee-idiom
 validation rules, CDI modules, JSON definitions, REST contracts and WebSocket routes. The existing Scala EE engines
 serve both frontends. Browser forms can also edit case-class values through their generated immutable updates.
 
-The coordinated family release uses version `2.0.0`, including Remote and the Dev plug-in. Ember 4.0.0 uses
+The coordinated family release uses version `2.0.0`, including the Dev plug-in. UI and Remote have compatible `2.0.1` updates. Ember 4.0.0 uses
 Scala EE 2.0.0. The Idiomatic project contains the frontend libraries, an integration guide and JVM, Scala.js,
 browser and Native Image pilots.
 
